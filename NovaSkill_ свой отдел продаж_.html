@@ -1,0 +1,42 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>NovaSkill: свой отдел продаж?</title>
+<meta name="claude:search" content="Интерактивный отчёт о переходе от аутсорсингового отдела продаж к собственному для условной компании NovaSkill: KPI по месяцам, воронка, расчёт штата и рекомендация.">
+<style>
+:root{--bg:#f3f5fb;--fg:#17204a;--mut:#5b6385;--card:#fff;--a:#3448d6;--hot:#e8462e;--ok:#14855a;--line:#d8dcee;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#101433;--fg:#eef0ff;--mut:#a9b0d6;--card:#1a2048;--a:#8e9cff;--hot:#ff7a63;--ok:#4fd19b;--line:#333b6e;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#101433;--fg:#eef0ff;--mut:#a9b0d6;--card:#1a2048;--a:#8e9cff;--hot:#ff7a63;--ok:#4fd19b;--line:#333b6e;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,sans-serif}
+main{max-width:880px;margin:auto;padding:24px 16px}section{margin:0 0 44px}
+h1{font-size:clamp(30px,7vw,52px);line-height:1.05;margin:0 0 12px}h2{font-size:23px;margin:0 0 12px}p{margin:8px 0;max-width:68ch}.m{color:var(--mut);font-size:14px}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin:12px 0}.g div{background:var(--card);padding:14px;border-radius:10px}.g b{display:block;font-size:28px;line-height:1.2}
+button{font:inherit;padding:8px 14px;border:1px solid var(--a);background:none;color:var(--fg);border-radius:8px;cursor:pointer;margin:0 4px 6px 0}button[aria-pressed=true],#rec{background:var(--a);color:var(--bg)}
+.row{display:grid;grid-template-columns:96px 1fr 48px;gap:8px;align-items:center;margin:7px 0;font-size:14px}.bar{height:20px;background:var(--a);border-radius:4px;transition:width .3s}.on .bar{background:var(--hot)}
+input[type=range]{width:100%;accent-color:var(--a)}#st{font-size:30px;font-weight:700}#out{border-left:4px solid var(--hot);padding-left:16px}
+</style></head><body><main>
+<section><h1>Да, создавать свой отдел продаж. Поэтапно и с вечерними сменами.</h1>
+<p>Поток за июнь–август почти удвоился, а медиана первого ответа — 8 ч 40 мин. Базовый штат: 10 менеджеров, с резервом 12.</p>
+<button id="rec" aria-expanded="false">Показать рекомендацию</button>
+<div id="out" hidden><p><b>Как переходить:</b></p><p>1. Недели 1–4: нанять ядро из 4–5 человек, отдать им горячие заявки вечером.<br>2. Недели 5–8: добрать до 10, сравнить конверсию и скорость с подрядчиком.<br>3. Недели 9–12: довести до 12, отключить подрядчика после достижения целей.</p><p><b>Цели пилота (предложение):</b> горячим заявкам отвечать за 15 минут, конверсия в оплату не ниже текущей.</p><p class="m">В данных нет затрат на подрядчика и на свой штат, поэтому финансовую выгоду нужно проверить до найма.</p></div></section>
+
+<section><h2>Поток растёт</h2><div id="per"></div><div class="g" id="kpi" aria-live="polite"></div><div id="dyn"></div>
+<p class="m">Тёплые контакты в день. 64% приходят с 18:30 до 22:30. В дни запуска в среднем 420 контактов, пик 690 и 86 горячих заявок; пик обычно длится 2 дня.</p></section>
+
+<section><h2>Отвечаем слишком медленно</h2><div class="g"><div><b>8 ч 40 м</b>медиана первого касания</div><div><b>6%</b>получают ответ за 15 минут</div><div><b>34%</b>получают ответ за 3 рабочих часа</div><div><b>65%</b>сообщений сначала видит только автоматика</div></div></section>
+
+<section><h2>Воронка на 100 обращений</h2><div id="fn"></div><div id="fun"></div><p class="m" id="fm" aria-live="polite"></p></section>
+
+<section><h2>Загрузка команды подрядчика</h2><div class="g"><div><b>9,2 из 12</b>менеджеров в смене</div><div><b>6,2 ч</b>активности на менеджера</div><div><b>96</b>попыток звонка в день</div><div><b>118</b>сообщений в день</div><div><b>128 мин</b>на телефоне, с гудками</div></div>
+<p>9,2 человека дают около 57 часов активности при потребности в 48 полезных часов. Активность не равна полезной работе, но при такой медиане проблема, вероятно, в расписании и приоритетах, а не только в числе людей.</p></section>
+
+<section><h2>Сколько людей нужно в смене</h2><label for="n">Менеджеров в смене: <b id="nv"></b></label><input type="range" id="n" min="4" max="14" value="7">
+<div id="st" aria-live="polite"></div><p id="ld"></p>
+<div class="g"><div><b>7</b>расчётная потребность в смене: 48 ÷ 7 = 6,9</div><div><b>10</b>базовый штат 5/2: 7 × 7 дней ÷ 5 = 9,8</div><div><b>12</b>с резервом около 20% на отпуска, болезни и пики</div></div>
+<p class="m">Расчёт по текущему потоку. В задании есть расхождение: указаны и график 5/2, и 6 смен в неделю. При 6 сменах базовый штат был бы 9. Резерв 20% — наше допущение; на запуски понадобится дополнительное усиление. Все цифры условные.</p></section>
+</main><script>
+const $=i=>document.getElementById(i),D={Июнь:[92,9],Июль:[127,14],Август:[176,18]},F={'Тёплые контакты':[64,18,7],'Горячие заявки':[82,61,43]};
+const row=(l,v,max,on)=>`<div class="row${on?' on':''}"><span>${l}</span><span><div class="bar" style="width:${v/max*100}%"></div></span><b>${v}</b></div>`;
+function seg(box,keys,cur,fn){keys.forEach(k=>{const b=document.createElement('button');b.textContent=k;b.onclick=()=>{[...box.children].forEach(x=>x.setAttribute('aria-pressed',x===b));fn(k)};box.append(b);b.setAttribute('aria-pressed',k===cur)});fn(cur)}
+seg($('per'),Object.keys(D),'Август',k=>{const[w,h]=D[k];$('kpi').innerHTML=`<div><b>${w}</b>тёплых контактов в день</div><div><b>${h}</b>горячих заявок в день</div><div><b>${(w/h).toFixed(1).replace('.',',')}</b>контакта на 1 горячую заявку</div>`;$('dyn').innerHTML=Object.keys(D).map(m=>row(m,D[m][0],176,m===k)).join('')});
+seg($('fn'),Object.keys(F),'Тёплые контакты',k=>{const v=F[k];$('fun').innerHTML=['Обращения','Начали диалог','Заказ или деньги','Оплатили'].map((l,i)=>row(l,[100,...v][i],100,i===3)).join('');$('fm').textContent=`Полная оплата за 14 дней: ${v[2]} из 100.`});
+$('n').oninput=()=>{const n=+$('n').value,l=48/n;$('nv').textContent=n;const s=n<7?['Дефицит','--hot']:n==7?['Баланс','--a']:['Резерв','--ok'];$('st').textContent=s[0];$('st').style.color=`var(${s[1]})`;$('ld').textContent=`${l.toFixed(1).replace('.',',')} ч полезной работы на человека при норме 7 ч.`};$('n').oninput();
+$('rec').onclick=()=>{const o=$('out');o.hidden=!o.hidden;$('rec').setAttribute('aria-expanded',!o.hidden);$('rec').textContent=o.hidden?'Показать рекомендацию':'Скрыть рекомендацию'};
+</script></body></html>
